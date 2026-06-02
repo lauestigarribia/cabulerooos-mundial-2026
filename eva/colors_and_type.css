@@ -1,0 +1,258 @@
+/* ===========================================================
+   EVA UI — Despegar Design System
+   Color and type foundations
+   ===========================================================
+   Sourced from the EVA UI Figma library.
+   Brand primary: #4300D2 / #550FED (deep purple).
+   Type: Rubik (UI), Roboto Mono (code), Inter (data labels).
+   =========================================================== */
+
+/* --- Webfonts -------------------------------------------- */
+/* Rubik: brand-uploaded variable font (300–900, italic synthesised from upright).
+   Roboto Mono + Inter: still pulled from Google Fonts — flag in README. */
+@font-face {
+  font-family: "Rubik";
+  src: url("fonts/Rubik-VariableFont_wght.ttf") format("truetype-variations"),
+       url("fonts/Rubik-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("fonts/Rubik-VariableFont_wght.ttf") format("truetype-variations"),
+       url("fonts/Rubik-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400..700&family=Inter:wght@400..700&display=swap');
+
+:root {
+  /* ===== BRAND ============================================ */
+  --eva-brand-primary:        #4300D2;   /* rgb(67,0,210)   */
+  --eva-brand-primary-strong: #270570;   /* rgb(39,5,112)   */
+  --eva-brand-primary-bright: #550FED;   /* rgb(85,15,237) – brand symbol */
+  --eva-brand-primary-soft:   #8250DF;   /* rgb(130,80,223) */
+  --eva-brand-primary-tint:   #EBE5F5;   /* rgb(235,229,245) – fill backgrounds */
+
+  /* ===== NEUTRAL SCALE (warm grays) ======================= */
+  --eva-neutral-0:    #FFFFFF;
+  --eva-neutral-50:   #F6F8FA;   /* page background */
+  --eva-neutral-100:  #F2F4F5;   /* surface alt    */
+  --eva-neutral-150:  #EEEEEE;
+  --eva-neutral-200:  #E5ECF2;   /* divider strong */
+  --eva-neutral-250:  #DDE1E8;   /* border default */
+  --eva-neutral-300:  #DCE5EC;   /* border subtle  */
+  --eva-neutral-400:  #C2C7CC;
+  --eva-neutral-500:  #767E89;   /* text-3 captions */
+  --eva-neutral-600:  #72777F;
+  --eva-neutral-650:  #57606A;
+  --eva-neutral-700:  #565A60;   /* text-2 body   */
+  --eva-neutral-750:  #545962;
+  --eva-neutral-800:  #343A3D;   /* text-1 strong */
+  --eva-neutral-850:  #323439;   /* heading       */
+  --eva-neutral-900:  #24292F;   /* highest emphasis */
+  --eva-neutral-1000: #000000;
+
+  /* ===== SEMANTIC ========================================= */
+  --eva-success:        #03A691;   /* rgb(3,166,145)  */
+  --eva-success-tint:   #E6F6F4;
+  --eva-warning:        #F08C00;
+  --eva-warning-tint:   #FFF4DE;
+  --eva-error:          #E53935;
+  --eva-error-tint:     #FDECEC;
+  --eva-info:           #1976D2;
+  --eva-info-tint:      #E5F0FA;
+
+  /* ===== ACCENTS (used in promos / illustrations) ========= */
+  --eva-accent-coral:   #FB8478;   /* rgb(251,132,120) */
+  --eva-accent-yellow:  #FFD166;
+  --eva-accent-mint:    #03A691;
+
+  /* ===== TEXT TOKENS ====================================== */
+  --eva-fg-1:           var(--eva-neutral-900);   /* highest emphasis */
+  --eva-fg-2:           var(--eva-neutral-700);   /* body */
+  --eva-fg-3:           var(--eva-neutral-500);   /* captions, meta */
+  --eva-fg-disabled:    var(--eva-neutral-400);
+  --eva-fg-on-brand:    #FFFFFF;
+  --eva-fg-link:        var(--eva-brand-primary);
+  --eva-fg-link-hover:  var(--eva-brand-primary-strong);
+
+  /* ===== SURFACES ========================================= */
+  --eva-bg-page:        var(--eva-neutral-50);
+  --eva-bg-surface:     #FFFFFF;
+  --eva-bg-surface-alt: var(--eva-neutral-100);
+  --eva-bg-overlay:     rgba(36, 41, 47, 0.55);
+  --eva-bg-brand:       var(--eva-brand-primary);
+  --eva-bg-brand-tint:  var(--eva-brand-primary-tint);
+
+  /* ===== BORDERS ========================================== */
+  --eva-border-subtle:  var(--eva-neutral-250);
+  --eva-border-default: var(--eva-neutral-300);
+  --eva-border-strong:  var(--eva-neutral-400);
+  --eva-border-focus:   var(--eva-brand-primary);
+  --eva-border-error:   var(--eva-error);
+
+  /* ===== SHADOWS / ELEVATION ============================== */
+  /* Base shadow: rgba(204,204,204,0.5) ~ rgba(84,89,98,0.1) */
+  --eva-shadow-1: 0 1px 2px rgba(84, 89, 98, 0.10);
+  --eva-shadow-2: 0 2px 4px rgba(84, 89, 98, 0.10), 0 1px 2px rgba(204, 204, 204, 0.50);
+  --eva-shadow-3: 0 4px 12px rgba(84, 89, 98, 0.12), 0 2px 4px rgba(204, 204, 204, 0.40);
+  --eva-shadow-4: 0 8px 24px rgba(36, 41, 47, 0.16);
+  --eva-shadow-overlay: 0 16px 48px rgba(36, 41, 47, 0.22);
+
+  /* ===== RADIUS =========================================== */
+  --eva-radius-xs:  2px;
+  --eva-radius-sm:  4px;
+  --eva-radius-md:  8px;     /* cards, inputs */
+  --eva-radius-lg:  12px;    /* drivers, modals */
+  --eva-radius-xl:  16px;
+  --eva-radius-pill: 999px;  /* tags, marker */
+
+  /* ===== SPACING (4px base, modular) ====================== */
+  --eva-space-1:   4px;
+  --eva-space-2:   8px;
+  --eva-space-3:   12px;
+  --eva-space-4:   16px;
+  --eva-space-5:   20px;
+  --eva-space-6:   24px;
+  --eva-space-8:   32px;
+  --eva-space-10:  40px;
+  --eva-space-12:  48px;
+  --eva-space-16:  64px;
+  --eva-space-20:  80px;
+
+  /* ===== TYPE FAMILIES ==================================== */
+  --eva-font-sans:  'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eva-font-mono:  'Roboto Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --eva-font-data:  'Inter', 'Rubik', system-ui, sans-serif; /* small numeric labels */
+
+  /* ===== TYPE SCALE (px-based, EVA observed sizes) ======== */
+  /* Display headers */
+  --eva-text-display-size:    32px;
+  --eva-text-display-lh:      40px;
+  --eva-text-display-weight:  500;
+
+  --eva-text-h1-size:         24px;
+  --eva-text-h1-lh:           32px;
+  --eva-text-h1-weight:       500;
+
+  --eva-text-h2-size:         20px;
+  --eva-text-h2-lh:           28px;
+  --eva-text-h2-weight:       500;
+
+  --eva-text-h3-size:         16px;
+  --eva-text-h3-lh:           24px;
+  --eva-text-h3-weight:       500;
+
+  --eva-text-body-size:       14px;   /* dominant body size */
+  --eva-text-body-lh:         20px;
+  --eva-text-body-weight:     400;
+
+  --eva-text-body-md-size:    14px;
+  --eva-text-body-md-weight:  500;    /* button/label weight */
+
+  --eva-text-small-size:      12px;
+  --eva-text-small-lh:        16px;
+  --eva-text-small-weight:    400;
+
+  --eva-text-micro-size:      10px;
+  --eva-text-micro-lh:        14px;
+
+  --eva-text-mono-size:       14px;
+  --eva-text-mono-lh:         20px;
+
+  /* ===== MOTION =========================================== */
+  --eva-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --eva-ease-enter:    cubic-bezier(0, 0, 0.2, 1);
+  --eva-ease-exit:     cubic-bezier(0.4, 0, 1, 1);
+  --eva-dur-fast:      120ms;
+  --eva-dur-base:      200ms;
+  --eva-dur-slow:      320ms;
+
+  /* ===== PRODUCT PALETTE (status drivers) ================= */
+  --eva-product-flights:    #4300D2;
+  --eva-product-hotels:     #03A691;
+  --eva-product-cars:       #1976D2;
+  --eva-product-packages:   #FB8478;
+  --eva-product-tickets:    #F08C00;
+  --eva-product-disney:     #2D2D8A;
+}
+
+/* ===========================================================
+   Semantic element styles
+   =========================================================== */
+html, body {
+  font-family: var(--eva-font-sans);
+  color: var(--eva-fg-1);
+  background: var(--eva-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+.eva-display, h1.eva {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-display-size);
+  line-height: var(--eva-text-display-lh);
+  font-weight: var(--eva-text-display-weight);
+  color: var(--eva-fg-1);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.eva-h1, h2.eva {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-h1-size);
+  line-height: var(--eva-text-h1-lh);
+  font-weight: var(--eva-text-h1-weight);
+  color: var(--eva-fg-1);
+  margin: 0;
+}
+.eva-h2, h3.eva {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-h2-size);
+  line-height: var(--eva-text-h2-lh);
+  font-weight: var(--eva-text-h2-weight);
+  color: var(--eva-fg-1);
+  margin: 0;
+}
+.eva-h3 {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-h3-size);
+  line-height: var(--eva-text-h3-lh);
+  font-weight: var(--eva-text-h3-weight);
+  color: var(--eva-fg-1);
+  margin: 0;
+}
+.eva-body, p.eva {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-body-size);
+  line-height: var(--eva-text-body-lh);
+  font-weight: var(--eva-text-body-weight);
+  color: var(--eva-fg-2);
+  margin: 0;
+}
+.eva-body-strong {
+  font-weight: var(--eva-text-body-md-weight);
+  color: var(--eva-fg-1);
+}
+.eva-caption {
+  font-family: var(--eva-font-sans);
+  font-size: var(--eva-text-small-size);
+  line-height: var(--eva-text-small-lh);
+  color: var(--eva-fg-3);
+}
+.eva-mono, code.eva, kbd.eva {
+  font-family: var(--eva-font-mono);
+  font-size: var(--eva-text-mono-size);
+  line-height: var(--eva-text-mono-lh);
+}
+.eva-link, a.eva {
+  color: var(--eva-fg-link);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--eva-dur-fast) var(--eva-ease-standard);
+}
+.eva-link:hover, a.eva:hover {
+  color: var(--eva-fg-link-hover);
+  text-decoration: underline;
+}

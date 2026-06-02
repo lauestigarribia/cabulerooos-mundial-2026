@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cabulerooos — Despegar · Mundial 2026</title>
+<link rel="stylesheet" href="eva/colors_and_type.css" />
+<style>
+  :root {
+    /* Argentina celeste — used sparingly as the campaign "cábala" mark */
+    --cab-celeste: #6FB0E8;
+    --cab-celeste-ink: #2B7BBF;
+    --cab-celeste-band: #4FA3DE;
+    --cab-frame-bg: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--eva-neutral-100); }
+  #root { min-height: 100vh; }
+  .cab-canvas {
+    min-height: 100vh;
+    padding: 40px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .cab-masthead { width: 100%; max-width: 880px; margin-bottom: 28px; }
+  .cab-frames {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cab-frame-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cab-frame-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--eva-font-sans); font-size: 13px; font-weight: 500;
+    color: var(--eva-fg-2);
+  }
+  .cab-frame-dot { width: 8px; height: 8px; border-radius: 50%; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* Photo-hero image slot: dark empty frame + white drop hint so the
+     headline stays legible even before the user drops a photo. */
+  .cab-hero-slot::part(frame) { background: #170D33; }
+  .cab-hero-slot::part(empty) { color: rgba(255,255,255,0.80); }
+  .cab-hero-slot::part(ring) { border-color: rgba(255,255,255,0.30); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="frames/ios-frame.jsx"></script>
+<script src="image-slot.js"></script>
+<script src="app/svgs.js"></script>
+<script type="text/babel" src="app/ui.jsx"></script>
+<script type="text/babel" src="app/boardingpass.jsx"></script>
+<script type="text/babel" src="app/search.jsx"></script>
+<script type="text/babel" src="app/screens.jsx"></script>
+<script type="text/babel" src="app/versions.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const DATE_2022 = '18 DIC 2022';
+const DATE_2026 = '19 JUL 2026';
+const DATES_2026_RANGE = '19 jul — 02 ago';
+
+const ROUTES = {
+  doha_eze: { fromCode: 'EZE', fromCity: 'Buenos Aires', toCode: 'DOH', toCity: 'Doha', flight: 'QR 0980' },
+  doha_cor: { fromCode: 'COR', fromCity: 'Córdoba', toCode: 'DOH', toCity: 'Doha', flight: 'QR 0982' },
+  doha_mdz: { fromCode: 'MDZ', fromCity: 'Mendoza', toCode: 'DOH', toCity: 'Doha', flight: 'QR 0984' },
+};
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "passengerName": "Mateo Giordano",
+  "route": "doha_eze",
+  "celesteAccent": true
+}/*EDITMODE-END*/;
+
+function FrameLabel({ color, children }) {
+  return (
+    <span className="cab-frame-label">
+      <span className="cab-frame-dot" style={{ background: color }}></span>
+      {children}
+    </span>
+  );
+}
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Toggle celeste accent → collapse celeste vars to brand purple when off.
+  React.useEffect(() => {
+    const r = document.documentElement.style;
+    if (t.celesteAccent) {
+      r.setProperty('--cab-celeste', '#6FB0E8');
+      r.setProperty('--cab-celeste-ink', '#2B7BBF');
+      r.setProperty('--cab-celeste-band', '#4FA3DE');
+    } else {
+      r.setProperty('--cab-celeste', 'var(--eva-brand-primary-soft)');
+      r.setProperty('--cab-celeste-ink', 'var(--eva-brand-primary)');
+      r.setProperty('--cab-celeste-band', 'var(--eva-brand-primary)');
+    }
+  }, [t.celesteAccent]);
+
+  const base = ROUTES[t.route] || ROUTES.doha_eze;
+  const cfg = {
+    ...base,
+    name: t.passengerName || 'Mateo Giordano',
+    date2022: DATE_2022,
+    date2026: DATE_2026,
+    dates2026: DATES_2026_RANGE,
+  };
+
+  return (
+    <div className="cab-canvas">
+      <div className="cab-masthead">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 11px',
+            borderRadius: 999, background: 'var(--eva-brand-primary-tint)',
+            fontFamily: 'var(--eva-font-sans)', fontSize: 12, fontWeight: 500, color: 'var(--eva-brand-primary)',
+            letterSpacing: '0.02em',
+          }}>Despegar · Mundial 2026</span>
+        </div>
+        <h1 style={{ fontFamily: 'var(--eva-font-sans)', fontSize: 26, fontWeight: 500, color: 'var(--eva-fg-1)', margin: '0 0 6px', letterSpacing: '-0.01em' }}>
+          Cabulerooos — landing mobile
+        </h1>
+        <p style={{ fontFamily: 'var(--eva-font-sans)', fontSize: 14, lineHeight: '20px', color: 'var(--eva-fg-2)', margin: 0, maxWidth: 620, textWrap: 'pretty' }}>
+          Repetí tu viaje de 2022 y sellá el campeonato. Tres pantallas: usuario logueado (hero limpio), la misma con hero fotográfico full-bleed, y la versión sin datos (genérica). Tocá los CTA, arrastrá una foto al hero y editá el buscador.
+        </p>
+      </div>
+
+      <div className="cab-frames">
+        <div className="cab-frame-col">
+          <FrameLabel color="var(--eva-brand-primary)">Versión A · Logueado</FrameLabel>
+          <IOSDevice width={375} height={812}>
+            <VersionA cfg={cfg} hero="plain" />
+          </IOSDevice>
+        </div>
+        <div className="cab-frame-col">
+          <FrameLabel color="var(--eva-brand-primary)">Versión A · Hero con foto</FrameLabel>
+          <IOSDevice width={375} height={812} dark={true}>
+            <VersionA cfg={cfg} hero="photo" />
+          </IOSDevice>
+        </div>
+        <div className="cab-frame-col">
+          <FrameLabel color="var(--cab-celeste-ink)">Versión B · Sin datos</FrameLabel>
+          <IOSDevice width={375} height={812} dark={true}>
+            <VersionB cfg={cfg} />
+          </IOSDevice>
+        </div>
+      </div>
+
+      <TweaksPanel>
+        <TweakSection label="Campaña" />
+        <TweakText label="Nombre" value={t.passengerName} onChange={(v) => setTweak('passengerName', v)} />
+        <TweakSelect label="Cábala 2022" value={t.route}
+          options={[
+            { value: 'doha_eze', label: 'Buenos Aires → Doha' },
+            { value: 'doha_cor', label: 'Córdoba → Doha' },
+            { value: 'doha_mdz', label: 'Mendoza → Doha' },
+          ]}
+          onChange={(v) => setTweak('route', v)} />
+        <TweakSection label="Estilo" />
+        <TweakToggle label="Acento celeste" value={t.celesteAccent} onChange={(v) => setTweak('celesteAccent', v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

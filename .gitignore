@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+.thumbnail
+
+# Omelette runtime sidecar (user image drops — not part of source)
+.image-slots.state.json
+
+# User-uploaded images
+uploads/
